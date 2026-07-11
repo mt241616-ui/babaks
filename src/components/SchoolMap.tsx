@@ -118,69 +118,21 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
           <rect width="100%" height="100%" fill="url(#grid)" />
 
           {/* Compass / Outer environment markings */}
-          <text x="35" y="500" className="fill-gray-300 font-mono text-xs font-semibold">CAMPUS OVERVIEW MAP v1.0</text>
+          <text x="35" y="505" className="fill-gray-300 font-mono text-[10px] font-semibold tracking-wider">CAMPUS OVERVIEW GEOMETRIC MAP v2.0</text>
 
-          {/* 1. 운동장 및 외곽 (Playground & Outer) */}
-          {(() => {
-            const risk = getRiskForZone('playground_outer');
-            const isSelected = selectedZoneId === 'playground_outer';
-            const colors = getZoneColors(risk as CalculatedZoneRisk, isSelected);
-            return (
-              <g id="zone-playground_outer" className="cursor-pointer" onClick={() => onSelectZone('playground_outer')}>
-                {/* Outer Field shape */}
-                <rect
-                  x="30"
-                  y="260"
-                  width="510"
-                  height="230"
-                  rx="16"
-                  className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
-                  strokeWidth={isSelected ? "3" : "1.5"}
-                  strokeDasharray={isSelected ? "none" : "none"}
-                />
-                {/* Track design inside playground */}
-                <rect
-                  x="60"
-                  y="290"
-                  width="450"
-                  height="170"
-                  rx="85"
-                  fill="none"
-                  stroke="#e2e8f0"
-                  strokeWidth="10"
-                  opacity="0.6"
-                />
-                <rect
-                  x="70"
-                  y="300"
-                  width="430"
-                  height="150"
-                  rx="75"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="1.5"
-                  strokeDasharray="5,5"
-                  opacity="0.8"
-                />
-                <circle cx="285" cy="375" r="30" fill="none" stroke="white" strokeWidth="1.5" opacity="0.6" />
-                
-                {/* Label and score badge */}
-                <foreignObject x="195" y="340" width="180" height="75">
-                  <div className="flex flex-col items-center justify-center h-full text-center">
-                    <span className="p-1 rounded-lg bg-white/90 shadow-xs mb-1">
-                      {getIcon('playground_outer', 'w-4 h-4 text-emerald-600')}
-                    </span>
-                    <span className="font-bold text-sm text-gray-800">{risk.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-1 ${colors.badgeBgClass}`}>
-                      {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
-                    </span>
-                  </div>
-                </foreignObject>
-              </g>
-            );
-          })()}
+          {/* Geometric Connector Lines */}
+          {/* Vertical Connectors */}
+          <line x1="145" y1="240" x2="190" y2="280" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
+          <line x1="400" y1="240" x2="475" y2="280" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
+          <line x1="655" y1="240" x2="685" y2="280" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
+          
+          {/* Horizontal Connectors */}
+          <line x1="260" y1="135" x2="285" y2="135" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
+          <line x1="515" y1="135" x2="540" y2="135" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
+          <line x1="350" y1="385" x2="370" y2="385" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
+          <line x1="580" y1="385" x2="600" y2="385" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4,4" opacity="0.6" />
 
-          {/* 2. 본관 (Main Building) */}
+          {/* ROW 1 - COLUMN 1: 본관 (Main Building) */}
           {(() => {
             const risk = getRiskForZone('main_building');
             const isSelected = selectedZoneId === 'main_building';
@@ -190,26 +142,26 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
                 <rect
                   x="30"
                   y="30"
-                  width="290"
-                  height="110"
+                  width="230"
+                  height="210"
                   rx="12"
                   className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
                   strokeWidth={isSelected ? "3.5" : "1.5"}
-                  strokeDasharray={isSelected ? "none" : "none"}
                 />
                 {/* Roof pattern decoration */}
-                <line x1="30" y1="40" x2="320" y2="40" stroke="rgba(0,0,0,0.05)" strokeWidth="4" />
+                <line x1="30" y1="40" x2="260" y2="40" stroke="rgba(0,0,0,0.05)" strokeWidth="4" />
                 <rect x="50" y="30" width="30" height="5" fill="#f87171" opacity="0.8" />
-                <rect x="160" y="30" width="30" height="5" fill="#f87171" opacity="0.8" />
-                <rect x="270" y="30" width="30" height="5" fill="#f87171" opacity="0.8" />
+                <rect x="130" y="30" width="30" height="5" fill="#f87171" opacity="0.8" />
+                <rect x="210" y="30" width="30" height="5" fill="#f87171" opacity="0.8" />
 
-                <foreignObject x="40" y="45" width="270" height="85">
+                <foreignObject x="40" y="50" width="210" height="170">
                   <div className="flex flex-col items-center justify-center h-full text-center">
-                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1">
+                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1.5 border border-slate-100">
                       {getIcon('main_building', 'w-4 h-4 text-slate-700')}
                     </span>
                     <span className="font-bold text-sm text-gray-800">{risk.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-1 ${colors.badgeBgClass}`}>
+                    <p className="text-[9px] text-gray-400 mt-0.5">교무실/기초학습관</p>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2.5 ${colors.badgeBgClass}`}>
                       {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
                     </span>
                   </div>
@@ -218,7 +170,7 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
             );
           })()}
 
-          {/* 3. 별관 (Annex) */}
+          {/* ROW 1 - COLUMN 2: 별관 (Annex) */}
           {(() => {
             const risk = getRiskForZone('annex');
             const isSelected = selectedZoneId === 'annex';
@@ -226,26 +178,26 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
             return (
               <g id="zone-annex" className="cursor-pointer" onClick={() => onSelectZone('annex')}>
                 <rect
-                  x="350"
+                  x="285"
                   y="30"
-                  width="160"
+                  width="230"
                   height="210"
                   rx="12"
                   className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
                   strokeWidth={isSelected ? "3.5" : "1.5"}
                 />
                 {/* Architectural wings lines */}
-                <rect x="350" y="50" width="10" height="130" fill="rgba(0,0,0,0.03)" />
-                <rect x="500" y="50" width="10" height="130" fill="rgba(0,0,0,0.03)" />
+                <rect x="285" y="50" width="10" height="130" fill="rgba(0,0,0,0.03)" />
+                <rect x="505" y="50" width="10" height="130" fill="rgba(0,0,0,0.03)" />
 
-                <foreignObject x="360" y="50" width="140" height="170">
+                <foreignObject x="295" y="50" width="210" height="170">
                   <div className="flex flex-col items-center justify-center h-full text-center">
-                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1.5">
+                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1.5 border border-slate-100">
                       {getIcon('annex', 'w-4 h-4 text-blue-600')}
                     </span>
                     <span className="font-bold text-sm text-gray-800">{risk.name}</span>
-                    <p className="text-[9px] text-gray-500 mt-0.5">특별교실/컴퓨터실</p>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2 ${colors.badgeBgClass}`}>
+                    <p className="text-[9px] text-gray-400 mt-0.5">특별교실/컴퓨터실</p>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2.5 ${colors.badgeBgClass}`}>
                       {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
                     </span>
                   </div>
@@ -254,83 +206,7 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
             );
           })()}
 
-          {/* 4. 급식실 (Cafeteria) */}
-          {(() => {
-            const risk = getRiskForZone('cafeteria');
-            const isSelected = selectedZoneId === 'cafeteria';
-            const colors = getZoneColors(risk as CalculatedZoneRisk, isSelected);
-            return (
-              <g id="zone-cafeteria" className="cursor-pointer" onClick={() => onSelectZone('cafeteria')}>
-                <rect
-                  x="540"
-                  y="30"
-                  width="230"
-                  height="110"
-                  rx="12"
-                  className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
-                  strokeWidth={isSelected ? "3.5" : "1.5"}
-                />
-                {/* Chimney or vents decoration */}
-                <rect x="710" y="15" width="20" height="15" fill="#94a3b8" rx="2" />
-                <circle cx="720" cy="10" r="3" fill="#cbd5e1" opacity="0.6" />
-
-                <foreignObject x="550" y="40" width="210" height="90">
-                  <div className="flex flex-col items-center justify-center h-full text-center">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <span className="p-1.5 rounded-lg bg-white/90 shadow-xs">
-                        {getIcon('cafeteria', 'w-4 h-4 text-red-600')}
-                      </span>
-                      {risk.hasMeal && (
-                        <span className="animate-pulse bg-red-100 text-red-700 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md border border-red-200">
-                          급식중
-                        </span>
-                      )}
-                    </div>
-                    <span className="font-bold text-sm text-gray-800">{risk.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-1.5 ${colors.badgeBgClass}`}>
-                      {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
-                    </span>
-                  </div>
-                </foreignObject>
-              </g>
-            );
-          })()}
-
-          {/* 5. 체육관 (Gym) */}
-          {(() => {
-            const risk = getRiskForZone('gym');
-            const isSelected = selectedZoneId === 'gym';
-            const colors = getZoneColors(risk as CalculatedZoneRisk, isSelected);
-            return (
-              <g id="zone-gym" className="cursor-pointer" onClick={() => onSelectZone('gym')}>
-                <rect
-                  x="560"
-                  y="160"
-                  width="210"
-                  height="160"
-                  rx="12"
-                  className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
-                  strokeWidth={isSelected ? "3.5" : "1.5"}
-                />
-                {/* Curved roof path representation */}
-                <path d="M 560 180 Q 665 150 770 180" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth="3" />
-
-                <foreignObject x="570" y="180" width="190" height="120">
-                  <div className="flex flex-col items-center justify-center h-full text-center">
-                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1">
-                      {getIcon('gym', 'w-4 h-4 text-orange-600')}
-                    </span>
-                    <span className="font-bold text-sm text-gray-800">{risk.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2 ${colors.badgeBgClass}`}>
-                      {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
-                    </span>
-                  </div>
-                </foreignObject>
-              </g>
-            );
-          })()}
-
-          {/* 6. 화장실 및 배수구 구역 (Toilet / Drain) */}
+          {/* ROW 1 - COLUMN 3: 화장실 및 배수구 구역 (Toilet / Drain) */}
           {(() => {
             const risk = getRiskForZone('restroom_drain');
             const isSelected = selectedZoneId === 'restroom_drain';
@@ -338,27 +214,28 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
             return (
               <g id="zone-restroom_drain" className="cursor-pointer" onClick={() => onSelectZone('restroom_drain')}>
                 <rect
-                  x="560"
-                  y="340"
-                  width="210"
-                  height="150"
+                  x="540"
+                  y="30"
+                  width="230"
+                  height="210"
                   rx="12"
                   className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
                   strokeWidth={isSelected ? "3.5" : "1.5"}
                 />
                 {/* Water pipe details inside restroom drain box */}
-                <rect x="560" y="380" width="210" height="4" fill="rgba(0,0,0,0.04)" />
-                <circle cx="590" cy="450" r="8" fill="#94a3b8" opacity="0.3" />
-                <circle cx="665" cy="450" r="8" fill="#94a3b8" opacity="0.3" />
-                <circle cx="740" cy="450" r="8" fill="#94a3b8" opacity="0.3" />
+                <rect x="540" y="80" width="230" height="4" fill="rgba(0,0,0,0.04)" />
+                <circle cx="575" cy="180" r="8" fill="#94a3b8" opacity="0.3" />
+                <circle cx="655" cy="180" r="8" fill="#94a3b8" opacity="0.3" />
+                <circle cx="735" cy="180" r="8" fill="#94a3b8" opacity="0.3" />
 
-                <foreignObject x="570" y="350" width="190" height="130">
+                <foreignObject x="550" y="50" width="210" height="150">
                   <div className="flex flex-col items-center justify-center h-full text-center">
-                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1">
+                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1.5 border border-slate-100">
                       {getIcon('restroom_drain', 'w-4 h-4 text-sky-500')}
                     </span>
                     <span className="font-bold text-sm text-gray-800">{risk.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2 ${colors.badgeBgClass}`}>
+                    <p className="text-[9px] text-gray-400 mt-0.5">상시 배수/공동시설</p>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2.5 ${colors.badgeBgClass}`}>
                       {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
                     </span>
                   </div>
@@ -367,9 +244,143 @@ export const SchoolMap: React.FC<SchoolMapProps> = ({
             );
           })()}
 
-          {/* Main Corridor or Road representation */}
-          <rect x="30" y="160" width="290" height="80" fill="none" stroke="#e2e8f0" strokeWidth="4" rx="8" strokeDasharray="6,4" opacity="0.4" />
-          <text x="175" y="205" className="fill-gray-300 text-[10px] font-bold text-center" textAnchor="middle">중앙 연결 통로</text>
+          {/* ROW 2 - COLUMN 1: 운동장 및 외곽 (Playground & Outer) */}
+          {(() => {
+            const risk = getRiskForZone('playground_outer');
+            const isSelected = selectedZoneId === 'playground_outer';
+            const colors = getZoneColors(risk as CalculatedZoneRisk, isSelected);
+            return (
+              <g id="zone-playground_outer" className="cursor-pointer" onClick={() => onSelectZone('playground_outer')}>
+                {/* Outer Field shape */}
+                <rect
+                  x="30"
+                  y="280"
+                  width="320"
+                  height="210"
+                  rx="16"
+                  className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
+                  strokeWidth={isSelected ? "3.5" : "1.5"}
+                />
+                {/* Track design inside playground */}
+                <rect
+                  x="45"
+                  y="295"
+                  width="290"
+                  height="180"
+                  rx="90"
+                  fill="none"
+                  stroke="#e2e8f0"
+                  strokeWidth="8"
+                  opacity="0.6"
+                />
+                <rect
+                  x="55"
+                  y="305"
+                  width="270"
+                  height="160"
+                  rx="80"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="1.5"
+                  strokeDasharray="5,5"
+                  opacity="0.8"
+                />
+                <circle cx="190" cy="385" r="25" fill="none" stroke="white" strokeWidth="1.5" opacity="0.6" />
+                
+                {/* Label and score badge */}
+                <foreignObject x="40" y="300" width="300" height="170">
+                  <div className="flex flex-col items-center justify-center h-full text-center">
+                    <span className="p-1 rounded-lg bg-white/90 shadow-xs mb-1.5 border border-slate-100">
+                      {getIcon('playground_outer', 'w-4 h-4 text-emerald-600')}
+                    </span>
+                    <span className="font-bold text-sm text-gray-800">{risk.name}</span>
+                    <p className="text-[9px] text-gray-400 mt-0.5">외부 수림/체육용지</p>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2.5 ${colors.badgeBgClass}`}>
+                      {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
+                    </span>
+                  </div>
+                </foreignObject>
+              </g>
+            );
+          })()}
+
+          {/* ROW 2 - COLUMN 2: 체육관 (Gym) */}
+          {(() => {
+            const risk = getRiskForZone('gym');
+            const isSelected = selectedZoneId === 'gym';
+            const colors = getZoneColors(risk as CalculatedZoneRisk, isSelected);
+            return (
+              <g id="zone-gym" className="cursor-pointer" onClick={() => onSelectZone('gym')}>
+                <rect
+                  x="370"
+                  y="280"
+                  width="210"
+                  height="210"
+                  rx="12"
+                  className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
+                  strokeWidth={isSelected ? "3.5" : "1.5"}
+                />
+                {/* Curved roof path representation */}
+                <path d="M 370 300 Q 475 270 580 300" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth="3" />
+
+                <foreignObject x="370" y="300" width="210" height="170">
+                  <div className="flex flex-col items-center justify-center h-full text-center">
+                    <span className="p-1.5 rounded-lg bg-white/90 shadow-xs mb-1.5 border border-slate-100">
+                      {getIcon('gym', 'w-4 h-4 text-orange-600')}
+                    </span>
+                    <span className="font-bold text-sm text-gray-800">{risk.name}</span>
+                    <p className="text-[9px] text-gray-400 mt-0.5">다목적 실내체육관</p>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2.5 ${colors.badgeBgClass}`}>
+                      {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
+                    </span>
+                  </div>
+                </foreignObject>
+              </g>
+            );
+          })()}
+
+          {/* ROW 2 - COLUMN 3: 급식실 (Cafeteria) */}
+          {(() => {
+            const risk = getRiskForZone('cafeteria');
+            const isSelected = selectedZoneId === 'cafeteria';
+            const colors = getZoneColors(risk as CalculatedZoneRisk, isSelected);
+            return (
+              <g id="zone-cafeteria" className="cursor-pointer" onClick={() => onSelectZone('cafeteria')}>
+                <rect
+                  x="600"
+                  y="280"
+                  width="170"
+                  height="210"
+                  rx="12"
+                  className={`${colors.bgClass} ${colors.borderClass} transition-colors duration-200`}
+                  strokeWidth={isSelected ? "3.5" : "1.5"}
+                />
+                {/* Chimney or vents decoration */}
+                <rect x="740" y="265" width="20" height="15" fill="#94a3b8" rx="2" />
+                <circle cx="750" cy="260" r="3" fill="#cbd5e1" opacity="0.6" />
+
+                <foreignObject x="600" y="300" width="170" height="170">
+                  <div className="flex flex-col items-center justify-center h-full text-center">
+                    <div className="flex items-center justify-center gap-1.5 mb-1.5">
+                      <span className="p-1.5 rounded-lg bg-white/90 shadow-xs border border-slate-100">
+                        {getIcon('cafeteria', 'w-4 h-4 text-red-600')}
+                      </span>
+                      {risk.hasMeal && (
+                        <span className="animate-pulse bg-red-100 text-red-700 text-[9px] font-extrabold px-1.5 py-0.5 rounded border border-red-200">
+                          급식중
+                        </span>
+                      )}
+                    </div>
+                    <span className="font-bold text-sm text-gray-800">{risk.name}</span>
+                    <p className="text-[9px] text-gray-400 mt-0.5">학생 및 교직원 식당</p>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold mt-2.5 ${colors.badgeBgClass}`}>
+                      {risk.totalScore.toFixed(0)}점 ({risk.riskLevel})
+                    </span>
+                  </div>
+                </foreignObject>
+              </g>
+            );
+          })()}
         </svg>
       </div>
     </div>

@@ -1,0 +1,6 @@
+{
+  "name": "바박",
+  "description": "공개데이터 기반 학교 바퀴벌레 환경 위험도 분석",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
